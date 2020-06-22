@@ -5,85 +5,83 @@
 
 ## Training NGram
      
-Boş bir NGram modeli oluşturmak için
+To create an empty NGram model:
 
 	NGram(N: int)
 
-Örneğin,
+For example,
 
 	a = NGram(2)
 
-boş bir bigram modeli oluşturulmaktadır.
+this creates an empty NGram model.
 
-NGram'a bir cümle eklemek için
+To add an sentence to NGram
 
 	addNGramSentence(self, symbols: list)
 
-Örneğin,
+For example,
 
 	nGram = NGram(2)
 	nGram.addNGramSentence(["ali", "topu", "at", "mehmet", "ayşe", "gitti"])
 	nGram.addNGramSentence(["ali", "top", "at", "ayşe", "gitti"])
 
 
-satırları ile boş bir bigram oluşturulup, iki cümle bigram modeline 
-eklenir.
+with the lines above, an empty NGram model is created and two sentences are
+added to the bigram model.
 
-NoSmoothing sınıfı smoothing için kullanılan en basit tekniktir. Eğitim gerektirmez, sadece
-sayaçlar kullanılarak olasılıklar hesaplanır. Örneğin verilen bir NGram'ın NoSmoothing ile 
-olasılıklarının hesaplanması için
+NoSmoothing class is the simplest technique for smoothing. It doesn't require training.
+Only probabilities are calculated using counters. For example, to calculate the probabilities
+of a given NGram model using NoSmoothing:
 
 	a.calculateNGramProbabilities(NoSmoothing())
 
-LaplaceSmoothing sınıfı smoothing için kullanılan basit bir yumuşatma tekniğidir. Eğitim 
-gerektirmez, her sayaca 1 eklenerek olasılıklar hesaplanır. Örneğin verilen bir NGram'ın 
-LaplaceSmoothing ile olasılıklarının hesaplanması için
+LaplaceSmoothing class is a simple smoothing technique for smoothing. It doesn't require
+training. Probabilities are calculated adding 1 to each counter. For example, to calculate
+the probabilities of a given NGram model using LaplaceSmoothing:
 
 	a.calculateNGramProbabilities(LaplaceSmoothing())
 
-GoodTuringSmoothing sınıfı smoothing için kullanılan eğitim gerektirmeyen karmaşık bir 
-yumuşatma tekniğidir. Verilen bir NGram'ın GoodTuringSmoothing ile olasılıklarının 
-hesaplanması için
+GoodTuringSmoothing class is a complex smoothing technique that doesn't require training.
+To calculate the probabilities of a given NGram model using GoodTuringSmoothing:
 
 	a.calculateNGramProbabilities(GoodTuringSmoothing())
 
-AdditiveSmoothing sınıfı smoothing için kullanılan eğitim gerektiren bir yumuşatma 
-tekniğidir.
+AdditiveSmoothing class is a smoothing technique that requires training.
 
 	a.calculateNGramProbabilities(AdditiveSmoothing())
 
 ## Using NGram
 
-Bir NGram'ın olasılığını bulmak için
+To find the probability of an NGram:
 
 	getProbability(self, *args) -> float
 
-Örneğin, bigram olasılığını bulmak için
+For example, to find the bigram probability:
 
 	a.getProbability("ali", "topu")
 
-trigram olasılığını bulmak için
+To find the trigram probability:
 
 	a.getProbability("ali", "topu", "at")
 
 ## Saving NGram
     
-NGram modelini kaydetmek için
+To save the NGram model:
 
 	saveAsText(self, fileName: str)
 
-Örneğin, a modelini "model.txt" dosyasına kaydetmek için
+For example, to save model "a" to the file "model.txt":
 
 	a.saveAsText("model.txt");              
 
 ## Loading NGram            
 
-Var olan bir NGram modelini yüklemek için
+To load an existing NGram model:
 
 	NGram(fileName: str)
 
-Örneğin,
+For example,
 
 	a = NGram("model.txt")
 
-model.txt dosyasında bulunan bir NGram modelini yükler.
+this loads an NGram model in the file "model.txt".
