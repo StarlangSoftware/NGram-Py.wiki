@@ -22,8 +22,8 @@ To add an sentence to NGram
 For example,
 
 	nGram = NGram(2)
-	nGram.addNGramSentence(["ali", "topu", "at", "mehmet", "ayşe", "gitti"])
-	nGram.addNGramSentence(["ali", "top", "at", "ayşe", "gitti"])
+	nGram.addNGramSentence(["jack", "read", "books", "john", "mary", "went"])
+	nGram.addNGramSentence(["jack", "read", "books", "mary", "went"])
 
 
 with the lines above, an empty NGram model is created and two sentences are
@@ -58,11 +58,11 @@ To find the probability of an NGram:
 
 For example, to find the bigram probability:
 
-	a.getProbability("ali", "topu")
+	a.getProbability("jack", "reads")
 
 To find the trigram probability:
 
-	a.getProbability("ali", "topu", "at")
+	a.getProbability("jack", "reads", "books")
 
 ## Saving NGram
     
